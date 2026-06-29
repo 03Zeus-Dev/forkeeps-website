@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About TAR1Q — Nigerian singer-songwriter signed to Chocolate City Music. His story, sound and journey." />
+  <title>About — TAR1Q</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+
+  <div class="site-loader">
+    <div class="loader-logo">TAR1Q</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <nav class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-logo">
+      <a href="index.html"><div class="logo-text">TAR1Q</div><div class="logo-sub">Official</div></a>
+    </div>
+    <div class="sidebar-nav">
+      <span class="nav-label">Navigate</span>
+      <a href="index.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+      <a href="music.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm12-3c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/></svg>Music</a>
+      <a href="song-matcher.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>Song Matcher</a>
+      <a href="quizzes.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Fan Quizzes</a>
+      <a href="shows.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Shows</a>
+      <a href="fan-messages.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>Fan Messages</a>
+      <a href="about.html" class="nav-item active"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>About</a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="social-links-sidebar">
+        <a href="https://www.instagram.com/tariqforkeeps" class="social-link-icon" title="Instagram" target="_blank" rel="noopener"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://x.com/tariqforkeeps" class="social-link-icon" title="X" target="_blank" rel="noopener"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.tiktok.com/@tariqforkeeps" class="social-link-icon" title="TikTok" target="_blank" rel="noopener"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.85 4.85 0 01-1.01-.08z"/></svg></a>
+        <a href="https://www.youtube.com/channel/UC7GyRZGLsBjDJRaNjRvWSpA" class="social-link-icon" title="YouTube" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://open.spotify.com/artist/33KPqwPnEKJY6Tm9WfJQKq" class="social-link-icon" title="Spotify" target="_blank" rel="noopener"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+      </div>
+      <a href="merch.html" class="merch-badge"><span>Merch</span><span class="soon-tag">Soon</span></a>
+      <p class="copyright">© 2025 TAR1Q<br>Chocolate City Music</p>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+  <button class="mobile-nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+
+  <main class="main-content">
+
+    <!-- ── ABOUT HERO ── -->
+    <section class="about-hero">
+      <div class="about-hero-img img-placeholder">
+        <img src="images/promo-1.jpg" alt="TAR1Q" onerror="this.style.display='none'" />
+        <div class="about-hero-overlay"></div>
+      </div>
+      <div class="about-hero-content">
+        <span class="label reveal">The Artist</span>
+        <h1 class="about-hero-name reveal reveal-delay-1">TAR1Q</h1>
+        <p class="about-hero-tagline reveal reveal-delay-2">Feel everything.</p>
+        <div class="about-hero-tags reveal reveal-delay-3">
+          <span class="badge badge-purple">Singer-Songwriter</span>
+          <span class="badge badge-blue">Chocolate City Music</span>
+          <span class="badge badge-white">Afro-Rhythm</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INTRODUCTION ── -->
+    <section class="section about-intro-section">
+      <div class="container">
+        <div class="about-intro-layout">
+          <div class="about-intro-text reveal">
+            <span class="label">Introduction</span>
+            <h2 class="display-md mt-sm">Who is TAR1Q?</h2>
+            <p class="about-body mt-md">
+              Oluokun Temitope Tariq — known professionally as TAR1Q (pronounced TAH-reek) — is a Nigerian singer-songwriter whose music defies easy categorisation. Born in Benin City and raised with a deep awareness of sound, rhythm, and feeling, he carries a rare gift: the ability to make listeners feel exactly what he felt when he wrote a song.
+            </p>
+            <p class="about-body mt-md">
+              Signed to Chocolate City Music, one of Nigeria's most celebrated labels, TAR1Q has built a reputation as one of the most emotionally honest voices in the new generation of Nigerian artists. He calls his sound "Afro-rhythm" — a blend of Afrobeats, Pop, Hip-Hop and R&B held together by storytelling and an unmistakable vocal presence.
+            </p>
+          </div>
+          <div class="about-intro-img reveal reveal-delay-2">
+            <div class="img-placeholder about-side-img">
+              <img src="images/hero-2.jpg" alt="TAR1Q" onerror="this.style.display='none'" />
+            </div>
+            <div class="about-img-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EARLY JOURNEY ── -->
+    <section class="section about-journey-section">
+      <div class="container">
+        <div class="about-journey-layout">
+          <div class="about-journey-img reveal">
+            <div class="img-placeholder about-side-img">
+              <img src="images/live-1.jpg" alt="TAR1Q" onerror="this.style.display='none'" />
+            </div>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <span class="label">Origins</span>
+            <h2 class="display-md mt-sm">Early Journey</h2>
+            <p class="about-body mt-md">
+              TAR1Q discovered music at age 12, a moment that quietly rewired everything. Growing up with a Yoruba father and spending formative years in different parts of Nigeria gave him a layered perspective — the kind that finds its way into lyrics without you ever planning it.
+            </p>
+            <p class="about-body mt-md">
+              In 2020, after relocating from Delta State back to Lagos, he made the decision that would define the next chapter of his life: music, full time. He started as a trapper — a natural entry point for someone with a sharp ear for rhythm and cadence. But his voice had other plans. The velvety, smooth quality that fans now recognise forced a natural evolution toward melody, emotion, and the genre-fluid sound he inhabits today.
+            </p>
+            <p class="about-body mt-md">
+              Lagos sharpened him. The city is unforgiving to artists who are not ready, and TAR1Q came ready.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MUSICAL STYLE ── -->
+    <section class="section about-style-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Sound</span>
+          <h2 class="display-md">Musical Style</h2>
+        </div>
+        <div class="style-grid">
+          <div class="style-card glass-card reveal reveal-delay-1">
+            <div class="style-icon">🎙️</div>
+            <h3 class="heading-md mt-sm">The Voice</h3>
+            <p class="text-muted mt-sm">Silky, smooth and strong. TAR1Q's voice is his most immediate weapon — velvety enough to carry an emotional ballad, powerful enough to anchor an Afrobeats record. It does not strain. It soars.</p>
+          </div>
+          <div class="style-card glass-card reveal reveal-delay-2">
+            <div class="style-icon">✍️</div>
+            <h3 class="heading-md mt-sm">The Writing</h3>
+            <p class="text-muted mt-sm">Storytelling is at the core of everything TAR1Q creates. He does not write at the surface — each song is rooted in a specific feeling, a real moment, a truth that listeners recognise in themselves the first time they hear it.</p>
+          </div>
+          <div class="style-card glass-card reveal reveal-delay-3">
+            <div class="style-icon">🎵</div>
+            <h3 class="heading-md mt-sm">The Sound</h3>
+            <p class="text-muted mt-sm">He calls it "Afro-rhythm" — Afrobeats, Pop, Hip-Hop and R&B moving together without friction. Influenced by Sade, KWAM1, Chris Brown, Wizkid, J.Cole and Davido, the result is a sound that honours tradition while reaching somewhere new.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INFLUENCES ── -->
+    <section class="section about-influences-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Inspiration</span>
+          <h2 class="display-md">Influences</h2>
+        </div>
+        <div class="influences-grid reveal reveal-delay-1">
+          <div class="influence-item glass-card">
+            <div class="influence-name">Sade</div>
+            <div class="influence-tag text-dim">Emotional depth</div>
+          </div>
+          <div class="influence-item glass-card">
+            <div class="influence-name">KWAM1</div>
+            <div class="influence-tag text-dim">Cultural roots</div>
+          </div>
+          <div class="influence-item glass-card">
+            <div class="influence-name">Chris Brown</div>
+            <div class="influence-tag text-dim">Vocal range</div>
+          </div>
+          <div class="influence-item glass-card">
+            <div class="influence-name">Wizkid</div>
+            <div class="influence-tag text-dim">Afrobeats mastery</div>
+          </div>
+          <div class="influence-item glass-card">
+            <div class="influence-name">J. Cole</div>
+            <div class="influence-tag text-dim">Lyricism</div>
+          </div>
+          <div class="influence-item glass-card">
+            <div class="influence-name">Davido</div>
+            <div class="influence-tag text-dim">Stage energy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DISCOGRAPHY TIMELINE ── -->
+    <section class="section about-timeline-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Career</span>
+          <h2 class="display-md">Timeline</h2>
+        </div>
+        <div class="timeline">
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2020</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3 class="heading-md">The Decision</h3>
+              <p class="text-muted mt-sm">Relocates from Delta State to Lagos and commits to music full time. Begins crafting his sound, starting as a trapper before his voice pulls him toward melody and emotional songwriting.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3 class="heading-md">Son of the Moon</h3>
+              <p class="text-muted mt-sm">Debut EP. Five tracks that announced a singular voice to Nigerian music. "eMoTIONs", "sIgNaLs", "bAd IntentIons" and the Blaqbonez and Ria Sean collaboration "bE mInE" showed an artist unafraid of vulnerability or range.</p>
+              <a href="music.html" class="btn btn-ghost btn-sm mt-md">Listen →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2023</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3 class="heading-md">ALL I FELT + Pretty Like</h3>
+              <p class="text-muted mt-sm">Second EP — four tracks of contemporary R&B storytelling. "Away" and "iN My FeeLinGS" become fan favourites. Standalone single "Pretty Like" extends his reach. Collaborates with NATIVE Sound System, cementing his place in the Nigerian alternative scene.</p>
+              <a href="music.html" class="btn btn-ghost btn-sm mt-md">Listen →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3 class="heading-md">Okada Airlines</h3>
+              <p class="text-muted mt-sm">His most complete project. Eight tracks. "Jigga" featuring Khaid becomes a breakout hit. "Zuko" delivers the kind of emotional weight that defines careers. "Bus Stop" and its Young Jonn remix add range. TAR1Q arrives.</p>
+              <a href="music.html" class="btn btn-ghost btn-sm mt-md">Listen →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2025</div>
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass-card">
+              <h3 class="heading-md">Free + Why & Jigga Remix Pack</h3>
+              <p class="text-muted mt-sm">A year of sustained momentum. "Free + Why" released as a joint project. The Jigga Remix Pack expands the reach of his biggest single yet. Momentum building.</p>
+              <a href="music.html" class="btn btn-ghost btn-sm mt-md">Listen →</a>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal">
+            <div class="timeline-year">2026</div>
+            <div class="timeline-dot active"></div>
+            <div class="timeline-content glass-card active-year">
+              <div class="active-year-badge badge badge-purple">Now</div>
+              <h3 class="heading-md mt-sm">Sesi · Salam · Road</h3>
+              <p class="text-muted mt-sm">Three new singles released in 2026. The story is still being written. TAR1Q is just getting started.</p>
+              <a href="music.html" class="btn btn-primary btn-sm mt-md">Listen Now →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FUN FACTS ── -->
+    <section class="section about-facts-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="label">Did You Know</span>
+          <h2 class="display-md">Fun Facts</h2>
+        </div>
+        <div class="facts-grid reveal reveal-delay-1">
+          <div class="fact-card glass-card">
+            <div class="fact-num">01</div>
+            <p class="fact-text">TAR1Q discovered music at just 12 years old — and never looked back.</p>
+          </div>
+          <div class="fact-card glass-card">
+            <div class="fact-num">02</div>
+            <p class="fact-text">He started his career as a trapper before his velvety voice evolved his sound entirely.</p>
+          </div>
+          <div class="fact-card glass-card">
+            <div class="fact-num">03</div>
+            <p class="fact-text">His name is correctly pronounced TAH-reek — not TAR-ick.</p>
+          </div>
+          <div class="fact-card glass-card">
+            <div class="fact-num">04</div>
+            <p class="fact-text">He has collaborated with Blaqbonez, Khaid, Young Jonn and NATIVE Sound System.</p>
+          </div>
+          <div class="fact-card glass-card">
+            <div class="fact-num">05</div>
+            <p class="fact-text">Sade, KWAM1, Chris Brown, Wizkid, J.Cole and Davido all shaped his musical outlook.</p>
+          </div>
+          <div class="fact-card glass-card">
+            <div class="fact-num">06</div>
+            <p class="fact-text">His social handle @tariqforkeeps is the same across every platform — Instagram, X and TikTok.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="section about-cta-section">
+      <div class="container">
+        <div class="about-cta glass-panel reveal">
+          <h2 class="display-md">Ready to Feel Everything?</h2>
+          <p class="text-muted mt-sm">Start with the music. Then find your song.</p>
+          <div class="about-cta-btns mt-lg">
+            <a href="music.html" class="btn btn-primary btn-lg">Explore the Music</a>
+            <a href="song-matcher.html" class="btn btn-outline btn-lg">Find Your Song</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

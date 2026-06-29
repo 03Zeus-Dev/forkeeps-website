@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TAR1Q Fan Quizzes — How well do you know TAR1Q? Test yourself." />
+  <title>Fan Quizzes — TAR1Q</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/quizzes.css" />
+</head>
+<body>
+
+  <div class="site-loader">
+    <div class="loader-logo">TAR1Q</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ── Sidebar ── -->
+  <nav class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-logo">
+      <a href="index.html"><div class="logo-text">TAR1Q</div><div class="logo-sub">Official</div></a>
+    </div>
+    <div class="sidebar-nav">
+      <span class="nav-label">Navigate</span>
+      <a href="index.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</a>
+      <a href="music.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2zm12-3c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/></svg>Music</a>
+      <a href="song-matcher.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>Song Matcher</a>
+      <a href="quizzes.html" class="nav-item active"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Fan Quizzes</a>
+      <a href="shows.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Shows</a>
+      <a href="fan-messages.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>Fan Messages</a>
+      <a href="about.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>About</a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="social-links-sidebar">
+        <a href="https://www.instagram.com/tariqforkeeps" class="social-link-icon" title="Instagram" target="_blank" rel="noopener"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://x.com/tariqforkeeps" class="social-link-icon" title="X" target="_blank" rel="noopener"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.tiktok.com/@tariqforkeeps" class="social-link-icon" title="TikTok" target="_blank" rel="noopener"><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.85 4.85 0 01-1.01-.08z"/></svg></a>
+        <a href="https://www.youtube.com/channel/UC7GyRZGLsBjDJRaNjRvWSpA" class="social-link-icon" title="YouTube" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a href="https://open.spotify.com/artist/33KPqwPnEKJY6Tm9WfJQKq" class="social-link-icon" title="Spotify" target="_blank" rel="noopener"><svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+      </div>
+      <a href="merch.html" class="merch-badge"><span>Merch</span><span class="soon-tag">Soon</span></a>
+      <p class="copyright">© 2025 TAR1Q<br>Chocolate City Music</p>
+    </div>
+  </nav>
+
+  <div class="sidebar-overlay"></div>
+  <button class="mobile-nav-toggle" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ── Hub Screen ── -->
+    <div class="quiz-screen active" id="screen-hub">
+      <header class="page-header">
+        <span class="label reveal">Fan Quizzes</span>
+        <h1 class="reveal reveal-delay-1">How Well Do You<br>Know TAR1Q?</h1>
+        <p class="reveal reveal-delay-2">Three levels. One goal — prove you are the ultimate TAR1Q fan.</p>
+      </header>
+
+      <section class="section">
+        <div class="container">
+          <div class="quiz-levels-grid reveal">
+
+            <div class="quiz-level-card glass-card" data-quiz="beginner">
+              <div class="level-icon beginner">🎵</div>
+              <div class="level-badge"><span class="badge badge-white">Level 1</span></div>
+              <h3 class="heading-lg mt-sm">Beginner Fan</h3>
+              <p class="text-muted mt-sm">Just discovered TAR1Q? Start here. Basic questions about his music and background.</p>
+              <ul class="level-meta mt-md">
+                <li><span class="meta-dot purple"></span>10 questions</li>
+                <li><span class="meta-dot purple"></span>Multiple choice</li>
+                <li><span class="meta-dot purple"></span>~3 minutes</li>
+              </ul>
+              <button class="btn btn-outline mt-lg start-quiz-btn" data-quiz="beginner">Start Quiz →</button>
+            </div>
+
+            <div class="quiz-level-card glass-card featured-level" data-quiz="true-fan">
+              <div class="level-glow"></div>
+              <div class="level-icon true-fan">🏅</div>
+              <div class="level-badge"><span class="badge badge-purple">Level 2</span></div>
+              <h3 class="heading-lg mt-sm">True Fan</h3>
+              <p class="text-muted mt-sm">You know the songs. But do you know the details? This one separates casual listeners from real fans.</p>
+              <ul class="level-meta mt-md">
+                <li><span class="meta-dot blue"></span>10 questions</li>
+                <li><span class="meta-dot blue"></span>Harder questions</li>
+                <li><span class="meta-dot blue"></span>~4 minutes</li>
+              </ul>
+              <button class="btn btn-primary mt-lg start-quiz-btn" data-quiz="true-fan">Start Quiz →</button>
+            </div>
+
+            <div class="quiz-level-card glass-card" data-quiz="ultimate">
+              <div class="level-icon ultimate">🏆</div>
+              <div class="level-badge"><span class="badge badge-blue">Level 3</span></div>
+              <h3 class="heading-lg mt-sm">Ultimate TAR1Q Fan</h3>
+              <p class="text-muted mt-sm">Only the ones who truly study the craft will pass this. Deep cuts, collabs, and artist details.</p>
+              <ul class="level-meta mt-md">
+                <li><span class="meta-dot purple"></span>10 questions</li>
+                <li><span class="meta-dot purple"></span>Expert level</li>
+                <li><span class="meta-dot purple"></span>~5 minutes</li>
+              </ul>
+              <button class="btn btn-outline mt-lg start-quiz-btn" data-quiz="ultimate">Start Quiz →</button>
+            </div>
+
+          </div>
+
+          <!-- Leaderboard -->
+          <div class="leaderboard-wrap reveal mt-xl">
+            <div class="section-header">
+              <span class="label">Hall of Fame</span>
+              <h2 class="display-md">Leaderboard</h2>
+            </div>
+            <div class="leaderboard glass-panel">
+              <div class="leaderboard-header">
+                <span>Rank</span>
+                <span>Fan</span>
+                <span>Level</span>
+                <span>Score</span>
+              </div>
+              <div class="leaderboard-row gold">
+                <span class="rank">🥇</span>
+                <span class="lb-name">Fatima A.</span>
+                <span><span class="badge badge-purple">Ultimate</span></span>
+                <span class="lb-score">100%</span>
+              </div>
+              <div class="leaderboard-row silver">
+                <span class="rank">🥈</span>
+                <span class="lb-name">Emeka D.</span>
+                <span><span class="badge badge-purple">Ultimate</span></span>
+                <span class="lb-score">90%</span>
+              </div>
+              <div class="leaderboard-row bronze">
+                <span class="rank">🥉</span>
+                <span class="lb-name">Zainab K.</span>
+                <span><span class="badge badge-blue">True Fan</span></span>
+                <span class="lb-score">85%</span>
+              </div>
+              <div class="leaderboard-row">
+                <span class="rank">4</span>
+                <span class="lb-name">Chidi M.</span>
+                <span><span class="badge badge-blue">True Fan</span></span>
+                <span class="lb-score">80%</span>
+              </div>
+              <div class="leaderboard-row">
+                <span class="rank">5</span>
+                <span class="lb-name">Adaeze O.</span>
+                <span><span class="badge badge-white">Beginner</span></span>
+                <span class="lb-score">75%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ── Active Quiz Screen ── -->
+    <div class="quiz-screen" id="screen-active-quiz">
+      <div class="active-quiz-wrap">
+        <div class="quiz-top-bar">
+          <button class="btn btn-ghost btn-sm" id="btn-quit-quiz">← Back to Quizzes</button>
+          <div class="quiz-level-indicator" id="active-quiz-level-label"></div>
+        </div>
+
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-info">
+            <span class="label" id="q-counter-active">Question 1 of 10</span>
+            <span class="quiz-progress-pct" id="q-pct-active">0%</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="q-fill-active"></div>
+          </div>
+        </div>
+
+        <div class="active-quiz-body">
+          <div class="question-area">
+            <div class="question-category" id="aq-category"></div>
+            <h2 class="question-text display-md" id="aq-text"></h2>
+          </div>
+          <div class="options-grid" id="aq-options"></div>
+
+          <div class="answer-feedback" id="answer-feedback"></div>
+
+          <div class="quiz-nav">
+            <div></div>
+            <button class="btn btn-primary" id="btn-next-q" disabled>Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Result Screen ── -->
+    <div class="quiz-screen" id="screen-quiz-result">
+      <div class="quiz-result-wrap">
+        <div class="quiz-result-content">
+          <div class="result-badge-big" id="result-badge-big"></div>
+          <span class="label mt-md">Your Result</span>
+          <h2 class="display-md mt-sm" id="qr-title"></h2>
+          <p class="text-muted mt-sm" id="qr-desc"></p>
+
+          <div class="score-display mt-lg">
+            <div class="score-circle">
+              <svg viewBox="0 0 120 120" class="score-ring">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/>
+                <circle cx="60" cy="60" r="52" fill="none" stroke="url(#scoreGrad)" stroke-width="8"
+                  stroke-linecap="round" stroke-dasharray="326.7" id="score-ring-fill" stroke-dashoffset="326.7"
+                  transform="rotate(-90 60 60)"/>
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#7c3aed"/>
+                    <stop offset="100%" stop-color="#2563eb"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="score-inner">
+                <span class="score-num" id="score-num">0</span>
+                <span class="score-label">/ 10</span>
+              </div>
+            </div>
+            <div class="score-pct-wrap">
+              <div class="score-pct" id="score-pct-display">0%</div>
+              <div class="score-pct-label text-muted">Correct</div>
+            </div>
+          </div>
+
+          <div class="achievement-earned mt-lg glass-panel" id="achievement-panel">
+            <div class="achievement-icon" id="achievement-icon"></div>
+            <div>
+              <div class="achievement-title" id="achievement-title"></div>
+              <div class="text-muted" style="font-size:var(--text-sm)" id="achievement-sub"></div>
+            </div>
+          </div>
+
+          <div class="result-actions mt-lg">
+            <button class="btn btn-primary" id="btn-share-score">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              Share Score
+            </button>
+            <button class="btn btn-outline" id="btn-try-another">Try Another Level</button>
+            <button class="btn btn-ghost" id="btn-retake-quiz">Retake</button>
+          </div>
+
+          <!-- Review answers -->
+          <div class="answers-review mt-xl">
+            <span class="label">Review Your Answers</span>
+            <div class="answers-list mt-md" id="answers-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/quizzes.js"></script>
+</body>
+</html>

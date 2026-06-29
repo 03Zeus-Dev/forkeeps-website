@@ -1,0 +1,128 @@
+/* ============================================================
+   TAR1Q — MERCH PAGE STYLES (merch.css)
+   ============================================================ */
+
+.merch-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: var(--space-3xl) var(--space-xl);
+}
+
+.merch-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.merch-glow-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.merch-glow-2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 70%);
+  bottom: 0; left: 20%;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.merch-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.merch-coming {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 300;
+  color: var(--white-90);
+  margin-bottom: var(--space-xs);
+}
+
+/* ── FORM ──────────────────────────────────────────────────── */
+.merch-form { width: 100%; margin-top: var(--space-md); }
+
+.merch-form-row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.merch-form-row .form-input {
+  flex: 1;
+}
+
+.merch-success {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(16,185,129,0.08);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: var(--radius-md);
+  color: #6ee7b7;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-top: var(--space-sm);
+  width: 100%;
+}
+
+/* ── PREVIEW CARDS ─────────────────────────────────────────── */
+.merch-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  width: 100%;
+}
+
+.merch-item-preview {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  opacity: 0.5;
+  filter: blur(1px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.merch-item-img {
+  font-size: 3rem;
+  filter: grayscale(1);
+}
+
+.merch-item-label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .merch-wrap { padding: var(--space-xl) var(--space-md); align-items: flex-start; }
+  .merch-preview { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 500px) {
+  .merch-form-row { flex-direction: column; }
+  .merch-form-row .btn { width: 100%; justify-content: center; }
+  .merch-preview { grid-template-columns: 1fr; }
+}
